@@ -2,9 +2,9 @@ import streamlit as st
 from gtts import gTTS
 import requests
 
-# ---------------------------------------------------
-# PAGE CONFIG
-# ---------------------------------------------------
+# =========================================================
+# PAGE CONFIGURATION
+# =========================================================
 
 st.set_page_config(
     page_title="TempEase",
@@ -12,351 +12,577 @@ st.set_page_config(
     layout="centered"
 )
 
-# ---------------------------------------------------
+# =========================================================
 # API KEY
-# ---------------------------------------------------
+# =========================================================
 
 API_KEY = "99bd038f337331392de38468e57b88d5"
 
-# ---------------------------------------------------
+# =========================================================
 # LANGUAGE TRANSLATIONS
-# ---------------------------------------------------
+# =========================================================
 
 translations = {
 
     "English": {
+
         "title": "Heatwave Protection System for India",
-        "banner": "⚠️ Real-time Heatwave Safety Platform for Indian Families",
+        "choose_language": "Choose Language",
         "city": "Enter Your City",
         "button": "Check Heat Risk",
+
         "weather": "Current Weather",
         "temperature": "Temperature",
-        "feels": "Feels Like",
         "humidity": "Humidity",
+        "wind": "Wind Speed",
+        "feels": "Feels Like",
         "condition": "Condition",
-        "risk_meter": "Heat Risk Meter",
-        "risk_level": "Heat Risk Level",
-        "alert": "Safety Alert",
+
+        "risk": "Heat Risk Status",
+
         "tips": "Heat Safety Tips",
-        "emergency": "Emergency Help",
+
+        "cooling": "Smart Cooling Advisor",
+
+        "emergency": "Emergency Contacts",
+
         "voice": "Voice Alert",
-        "warning_city": "Please enter your city.",
-        "invalid_city": "City not found. Please enter a valid city.",
-        "footer": "Built for Climate Safety & Public Awareness in India 🇮🇳"
+
+        "invalid_city": "Invalid City Name",
+
+        "enter_city": "Please enter your city.",
+
+        "high": "High Risk 🔴",
+        "moderate": "Moderate Risk 🟡",
+        "safe": "Safe 🟢",
+
+        "footer": "Climate Safety Platform for India"
     },
 
     "Tamil": {
+
         "title": "இந்தியாவிற்கான வெப்ப அலை பாதுகாப்பு அமைப்பு",
-        "banner": "⚠️ இந்திய குடும்பங்களுக்கான நேரடி வெப்ப அலை பாதுகாப்பு தளம்",
+        "choose_language": "மொழியை தேர்வு செய்யவும்",
         "city": "உங்கள் நகரத்தை உள்ளிடவும்",
         "button": "வெப்ப அபாயத்தை சரிபார்க்கவும்",
+
         "weather": "தற்போதைய வானிலை",
         "temperature": "வெப்பநிலை",
-        "feels": "உணரப்படும் வெப்பம்",
         "humidity": "ஈரப்பதம்",
-        "condition": "நிலை",
-        "risk_meter": "வெப்ப அபாய அளவுகோல்",
-        "risk_level": "வெப்ப அபாய நிலை",
-        "alert": "பாதுகாப்பு எச்சரிக்கை",
+        "wind": "காற்றின் வேகம்",
+        "feels": "உணரப்படும் வெப்பம்",
+        "condition": "வானிலை நிலை",
+
+        "risk": "வெப்ப அபாய நிலை",
+
         "tips": "வெப்ப பாதுகாப்பு குறிப்புகள்",
-        "emergency": "அவசர உதவி",
+
+        "cooling": "சூடான நிலை ஆலோசனை",
+
+        "emergency": "அவசர எண்கள்",
+
         "voice": "குரல் எச்சரிக்கை",
-        "warning_city": "தயவுசெய்து உங்கள் நகரத்தை உள்ளிடவும்.",
-        "invalid_city": "நகரம் கிடைக்கவில்லை. சரியான நகரத்தை உள்ளிடவும்.",
-        "footer": "இந்தியாவின் காலநிலை பாதுகாப்பிற்காக உருவாக்கப்பட்டது 🇮🇳"
+
+        "invalid_city": "தவறான நகர பெயர்",
+
+        "enter_city": "தயவுசெய்து உங்கள் நகரத்தை உள்ளிடவும்.",
+
+        "high": "அதிக அபாயம் 🔴",
+        "moderate": "மிதமான அபாயம் 🟡",
+        "safe": "பாதுகாப்பான நிலை 🟢",
+
+        "footer": "இந்தியாவிற்கான காலநிலை பாதுகாப்பு தளம்"
     },
 
     "Hindi": {
+
         "title": "भारत के लिए हीटवेव सुरक्षा प्रणाली",
-        "banner": "⚠️ भारतीय परिवारों के लिए रियल-टाइम हीटवेव सुरक्षा प्लेटफॉर्म",
+        "choose_language": "भाषा चुनें",
         "city": "अपना शहर दर्ज करें",
         "button": "हीट जोखिम जांचें",
+
         "weather": "वर्तमान मौसम",
         "temperature": "तापमान",
-        "feels": "महसूस तापमान",
         "humidity": "नमी",
-        "condition": "स्थिति",
-        "risk_meter": "हीट जोखिम मीटर",
-        "risk_level": "हीट जोखिम स्तर",
-        "alert": "सुरक्षा चेतावनी",
-        "tips": "हीट सुरक्षा सुझाव",
-        "emergency": "आपातकालीन सहायता",
-        "voice": "आवाज़ चेतावनी",
-        "warning_city": "कृपया अपना शहर दर्ज करें।",
-        "invalid_city": "शहर नहीं मिला। कृपया सही शहर दर्ज करें।",
-        "footer": "भारत में जलवायु सुरक्षा और जन जागरूकता के लिए बनाया गया 🇮🇳"
-    }
+        "wind": "हवा की गति",
+        "feels": "महसूस तापमान",
+        "condition": "मौसम स्थिति",
 
+        "risk": "हीट जोखिम स्थिति",
+
+        "tips": "हीट सुरक्षा सुझाव",
+
+        "cooling": "स्मार्ट कूलिंग सलाह",
+
+        "emergency": "आपातकालीन संपर्क",
+
+        "voice": "आवाज़ चेतावनी",
+
+        "invalid_city": "अमान्य शहर का नाम",
+
+        "enter_city": "कृपया अपना शहर दर्ज करें।",
+
+        "high": "उच्च जोखिम 🔴",
+        "moderate": "मध्यम जोखिम 🟡",
+        "safe": "सुरक्षित 🟢",
+
+        "footer": "भारत के लिए जलवायु सुरक्षा मंच"
+    }
 }
 
-# ---------------------------------------------------
-# LANGUAGE SELECTION
-# ---------------------------------------------------
+# =========================================================
+# LANGUAGE SELECTOR
+# =========================================================
 
 language = st.selectbox(
-    "🗣️ Select Language",
+    "🌐 Choose Language",
     ["English", "Tamil", "Hindi"]
 )
 
 t = translations[language]
 
-# ---------------------------------------------------
+# =========================================================
 # CUSTOM CSS
-# ---------------------------------------------------
+# =========================================================
 
 st.markdown("""
 <style>
 
 html, body, [class*="css"] {
-    font-size: 16px;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f8fb;
 }
 
-h1 {
-    font-size: 38px !important;
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
 }
 
-h3 {
-    font-size: 22px !important;
+.title {
+    text-align: center;
+    color: #e76f51;
+    font-size: 60px;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
 }
 
 .stButton button {
     width: 100%;
     height: 50px;
-    font-size: 18px;
-    border-radius: 10px;
-    background-color: orange;
+    border-radius: 12px;
+    border: none;
+    background-color: #e76f51;
     color: white;
+    font-size: 18px;
 }
 
-.stTextInput input {
-    font-size: 16px;
-}
-
-.stSelectbox div {
-    font-size: 16px;
+.footer {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+    font-size: 15px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------------------------------------------
-# TITLE
-# ---------------------------------------------------
+# =========================================================
+# TITLE SECTION
+# =========================================================
 
-st.markdown(
-    f"""
-    <h1 style='text-align:center; color:orange;'>
-    🌡️ TempEase
-    </h1>
+st.markdown("""
+<div class="title">
+🌡️ TempEase
+</div>
+""", unsafe_allow_html=True)
 
-    <h3 style='text-align:center;'>
-    {t['title']}
-    </h3>
-    """,
-    unsafe_allow_html=True
+st.markdown(f"""
+<div class="subtitle">
+{t['title']}
+</div>
+""", unsafe_allow_html=True)
+
+# =========================================================
+# INPUT SECTION
+# =========================================================
+
+st.markdown('<div class="card">', unsafe_allow_html=True)
+
+city = st.text_input(
+    f"📍 {t['city']}"
 )
 
-# ---------------------------------------------------
-# HERO WARNING BANNER
-# ---------------------------------------------------
+search = st.button(
+    f"🔍 {t['button']}"
+)
 
-st.warning(t["banner"])
+st.markdown('</div>', unsafe_allow_html=True)
 
-st.write("---")
+# =========================================================
+# WEATHER LOGIC
+# =========================================================
 
-# ---------------------------------------------------
-# CITY INPUT
-# ---------------------------------------------------
-
-city = st.text_input(f"📍 {t['city']}")
-
-# ---------------------------------------------------
-# CENTER BUTTON
-# ---------------------------------------------------
-
-col1, col2, col3 = st.columns([1,2,1])
-
-with col2:
-    check = st.button(f"🔍 {t['button']}")
-
-# ---------------------------------------------------
-# MAIN LOGIC
-# ---------------------------------------------------
-
-if check:
+if search:
 
     if city != "":
 
-        # API URL
         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
 
         response = requests.get(url)
 
         data = response.json()
 
-        # INVALID CITY
         if data["cod"] != 200:
 
             st.error(f"❌ {t['invalid_city']}")
 
         else:
 
+            # =========================================================
             # WEATHER DATA
+            # =========================================================
+
             temperature = data["main"]["temp"]
             humidity = data["main"]["humidity"]
             feels_like = data["main"]["feels_like"]
-            weather_condition = data["weather"][0]["main"]
+            wind_speed = data["wind"]["speed"]
+            condition = data["weather"][0]["main"]
 
-            # ---------------------------------------------------
-            # WEATHER ICONS
-            # ---------------------------------------------------
+            # =========================================================
+            # WEATHER DISPLAY
+            # =========================================================
 
-            weather_icons = {
-                "Clear": "☀️ Sunny",
-                "Clouds": "☁️ Cloudy",
-                "Rain": "🌧️ Rainy",
-                "Thunderstorm": "⛈️ Storm",
-                "Drizzle": "🌦️ Drizzle",
-                "Mist": "🌫️ Misty",
-                "Haze": "🌫️ Hazy",
-                "Smoke": "🌫️ Smoky"
-            }
-
-            weather_display = weather_icons.get(
-                weather_condition,
-                weather_condition
-            )
-
-            # ---------------------------------------------------
-            # WEATHER SECTION
-            # ---------------------------------------------------
+            st.markdown('<div class="card">', unsafe_allow_html=True)
 
             st.subheader(f"🌤️ {t['weather']}")
 
-            st.write(f"🌡️ {t['temperature']}: {temperature} °C")
-            st.write(f"🥵 {t['feels']}: {feels_like} °C")
-            st.write(f"💧 {t['humidity']}: {humidity}%")
-            st.write(f"☁️ {t['condition']}: {weather_display}")
+            col1, col2 = st.columns(2)
 
-            st.write("---")
+            with col1:
 
-            # ---------------------------------------------------
-            # HEAT RISK LOGIC
-            # ---------------------------------------------------
+                st.metric(
+                    f"🌡️ {t['temperature']}",
+                    f"{temperature} °C"
+                )
+
+                st.metric(
+                    f"💧 {t['humidity']}",
+                    f"{humidity}%"
+                )
+
+                st.metric(
+                    f"🌬️ {t['wind']}",
+                    f"{wind_speed} m/s"
+                )
+
+            with col2:
+
+                st.metric(
+                    f"🥵 {t['feels']}",
+                    f"{feels_like} °C"
+                )
+
+                st.metric(
+                    f"☁️ {t['condition']}",
+                    condition
+                )
+
+            st.markdown('</div>', unsafe_allow_html=True)
+
+            # =========================================================
+            # HEAT RISK ANALYSIS
+            # =========================================================
+
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+
+            st.subheader(f"⚠️ {t['risk']}")
+
+            # =========================================================
+            # HIGH RISK
+            # =========================================================
 
             if temperature >= 40:
 
-                risk_value = 90
+                st.error(t["high"])
+
+                risk_value = 95
 
                 if language == "Tamil":
-                    message = "அதிக வெப்பம் உள்ளது. வீட்டிற்குள் இருங்கள் மற்றும் அதிக தண்ணீர் குடிக்கவும்."
+
+                    message = "அதிக வெப்பம் கண்டறியப்பட்டுள்ளது. வீட்டிற்குள் இருங்கள் மற்றும் அதிக தண்ணீர் குடிக்கவும்."
+
+                    tips = [
+                        "🥤 அடிக்கடி தண்ணீர் குடிக்கவும்",
+                        "🏠 மதிய நேரத்தில் வீட்டிற்குள் இருங்கள்",
+                        "🧢 இலகுரக நிற ஆடைகளை அணியுங்கள்",
+                        "🚫 வெளிப்புற செயல்களை தவிர்க்கவும்"
+                    ]
+
+                    cooling = [
+                        "❄️ தேவையான போது மட்டுமே ஏசி பயன்படுத்தவும்",
+                        "🌙 இரவு நேரத்தில் ஏசி பயன்படுத்துவது மின்சாரத்தை சேமிக்கும்",
+                        "🪟 பகலில் திரைகளை மூடி வையுங்கள்"
+                    ]
+
+                    emergency_1 = "📞 தேசிய அவசர உதவி : 112"
+                    emergency_2 = "🚑 ஆம்புலன்ஸ் : 108"
+                    emergency_3 = "🔥 தீயணைப்பு சேவை : 101"
 
                 elif language == "Hindi":
-                    message = "अत्यधिक गर्मी है। घर के अंदर रहें और अधिक पानी पिएं।"
+
+                    message = "अत्यधिक गर्मी पाई गई है। घर के अंदर रहें और अधिक पानी पिएं।"
+
+                    tips = [
+                        "🥤 बार-बार पानी पिएं",
+                        "🏠 दोपहर में घर के अंदर रहें",
+                        "🧢 हल्के रंग के कपड़े पहनें",
+                        "🚫 बाहरी गतिविधियों से बचें"
+                    ]
+
+                    cooling = [
+                        "❄️ आवश्यकता होने पर ही एसी का उपयोग करें",
+                        "🌙 रात में एसी चलाने से बिजली बचती है",
+                        "🪟 दिन में पर्दे बंद रखें"
+                    ]
+
+                    emergency_1 = "📞 राष्ट्रीय आपातकालीन सेवा : 112"
+                    emergency_2 = "🚑 एम्बुलेंस : 108"
+                    emergency_3 = "🔥 अग्निशमन सेवा : 101"
 
                 else:
-                    message = "Extreme heat detected. Stay indoors and drink water frequently."
 
-                tips = [
-                    "🥤 Drink plenty of water",
-                    "🏠 Stay indoors",
-                    "🧢 Wear light clothes",
-                    "🚫 Avoid afternoon travel"
-                ]
+                    message = "Extreme heat detected. Stay indoors and drink plenty of water."
 
-                st.error("⚠️ High Risk 🔴")
+                    tips = [
+                        "🥤 Drink water frequently",
+                        "🏠 Stay indoors during afternoon",
+                        "🧢 Wear light-colored clothes",
+                        "🚫 Avoid outdoor activities"
+                    ]
+
+                    cooling = [
+                        "❄️ Use AC only when necessary",
+                        "🌙 Running AC at night saves electricity",
+                        "🪟 Keep curtains closed during daytime"
+                    ]
+
+                    emergency_1 = "📞 National Emergency : 112"
+                    emergency_2 = "🚑 Ambulance : 108"
+                    emergency_3 = "🔥 Fire Service : 101"
+
+            # =========================================================
+            # MODERATE RISK
+            # =========================================================
 
             elif temperature >= 30:
+
+                st.warning(t["moderate"])
 
                 risk_value = 60
 
                 if language == "Tamil":
+
                     message = "தண்ணீர் குடித்து உடலை குளிர்ச்சியாக வைத்துக்கொள்ளுங்கள்."
 
+                    tips = [
+                        "💧 போதுமான தண்ணீர் குடிக்கவும்",
+                        "🌤️ நேரடி வெயிலை தவிர்க்கவும்",
+                        "👕 பருத்தி ஆடைகள் அணியுங்கள்",
+                        "😌 இடைவெளியில் ஓய்வு எடுத்துக்கொள்ளுங்கள்"
+                    ]
+
+                    cooling = [
+                        "🌀 விசிறி காற்றோட்டத்தை பயன்படுத்தவும்",
+                        "💡 பயன்படுத்தாத மின்சாதனங்களை அணைக்கவும்",
+                        "🌿 உள்ளரங்க செடிகள் வளர்க்கவும்"
+                    ]
+
+                    emergency_1 = "📞 தேசிய அவசர உதவி : 112"
+                    emergency_2 = "🚑 ஆம்புலன்ஸ் : 108"
+                    emergency_3 = "🔥 தீயணைப்பு சேவை : 101"
+
                 elif language == "Hindi":
+
                     message = "पानी पीते रहें और धूप से बचें।"
 
+                    tips = [
+                        "💧 पर्याप्त पानी पिएं",
+                        "🌤️ सीधी धूप से बचें",
+                        "👕 सूती कपड़े पहनें",
+                        "😌 नियमित आराम करें"
+                    ]
+
+                    cooling = [
+                        "🌀 पंखे का उपयोग करें",
+                        "💡 अनुपयोगी उपकरण बंद करें",
+                        "🌿 घर के अंदर पौधे रखें"
+                    ]
+
+                    emergency_1 = "📞 राष्ट्रीय आपातकालीन सेवा : 112"
+                    emergency_2 = "🚑 एम्बुलेंस : 108"
+                    emergency_3 = "🔥 अग्निशमन सेवा : 101"
+
                 else:
+
                     message = "Stay hydrated and avoid long sun exposure."
 
-                tips = [
-                    "💧 Stay hydrated",
-                    "🌤️ Avoid direct sunlight",
-                    "👕 Wear cotton clothes",
-                    "😌 Take rest if tired"
-                ]
+                    tips = [
+                        "💧 Stay hydrated",
+                        "🌤️ Avoid direct sunlight",
+                        "👕 Wear cotton clothes",
+                        "😌 Take regular breaks"
+                    ]
 
-                st.warning("⚠️ Moderate Risk 🟡")
+                    cooling = [
+                        "🌀 Use fan ventilation",
+                        "💡 Switch off unused appliances",
+                        "🌿 Keep indoor plants for cooling"
+                    ]
+
+                    emergency_1 = "📞 National Emergency : 112"
+                    emergency_2 = "🚑 Ambulance : 108"
+                    emergency_3 = "🔥 Fire Service : 101"
+
+            # =========================================================
+            # SAFE
+            # =========================================================
 
             else:
+
+                st.success(t["safe"])
 
                 risk_value = 20
 
                 if language == "Tamil":
+
                     message = "வானிலை பாதுகாப்பாக உள்ளது."
 
+                    tips = [
+                        "✅ வானிலை பாதுகாப்பாக உள்ளது",
+                        "🚶 வெளிப்புற செயல்கள் பாதுகாப்பானவை",
+                        "💧 தொடர்ந்து தண்ணீர் குடிக்கவும்"
+                    ]
+
+                    cooling = [
+                        "🌤️ இயற்கை காற்றோட்டம் போதுமானது",
+                        "⚡ தேவையற்ற மின்சார பயன்பாட்டை குறைக்கவும்"
+                    ]
+
+                    emergency_1 = "📞 தேசிய அவசர உதவி : 112"
+                    emergency_2 = "🚑 ஆம்புலன்ஸ் : 108"
+                    emergency_3 = "🔥 தீயணைப்பு சேவை : 101"
+
                 elif language == "Hindi":
+
                     message = "मौसम सुरक्षित है।"
 
+                    tips = [
+                        "✅ मौसम सुरक्षित है",
+                        "🚶 बाहरी गतिविधियां सुरक्षित हैं",
+                        "💧 पानी पीते रहें"
+                    ]
+
+                    cooling = [
+                        "🌤️ प्राकृतिक वेंटिलेशन पर्याप्त है",
+                        "⚡ बिजली की बचत करें"
+                    ]
+
+                    emergency_1 = "📞 राष्ट्रीय आपातकालीन सेवा : 112"
+                    emergency_2 = "🚑 एम्बुलेंस : 108"
+                    emergency_3 = "🔥 अग्निशमन सेवा : 101"
+
                 else:
+
                     message = "Weather conditions are safe."
 
-                tips = [
-                    "✅ Safe weather",
-                    "🚶 Outdoor activities are okay",
-                    "💧 Stay hydrated"
-                ]
+                    tips = [
+                        "✅ Weather conditions are comfortable",
+                        "🚶 Outdoor activities are safe",
+                        "💧 Continue staying hydrated"
+                    ]
 
-                st.success("✅ Safe 🟢")
+                    cooling = [
+                        "🌤️ Natural ventilation is enough",
+                        "⚡ Save electricity when possible"
+                    ]
 
-            # ---------------------------------------------------
-            # RISK METER
-            # ---------------------------------------------------
+                    emergency_1 = "📞 National Emergency : 112"
+                    emergency_2 = "🚑 Ambulance : 108"
+                    emergency_3 = "🔥 Fire Service : 101"
 
-            st.subheader(f"📊 {t['risk_meter']}")
+            # =========================================================
+            # RISK BAR
+            # =========================================================
 
             st.progress(risk_value)
 
-            st.write(f"{t['risk_level']}: {risk_value}%")
+            st.info(message)
 
-            st.write("---")
+            st.markdown('</div>', unsafe_allow_html=True)
 
-            # ---------------------------------------------------
-            # SAFETY ALERT
-            # ---------------------------------------------------
-
-            st.subheader(f"📢 {t['alert']}")
-
-            st.write(message)
-
-            st.write("---")
-
-            # ---------------------------------------------------
+            # =========================================================
             # SAFETY TIPS
-            # ---------------------------------------------------
+            # =========================================================
+
+            st.markdown('<div class="card">', unsafe_allow_html=True)
 
             st.subheader(f"🛡️ {t['tips']}")
 
             for tip in tips:
+
                 st.write(tip)
 
-            st.write("---")
+            st.markdown('</div>', unsafe_allow_html=True)
 
-            # ---------------------------------------------------
-            # EMERGENCY HELP
-            # ---------------------------------------------------
+            # =========================================================
+            # SMART COOLING ADVISOR
+            # =========================================================
+
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+
+            st.subheader(f"❄️ {t['cooling']}")
+
+            for item in cooling:
+
+                st.write(item)
+
+            st.markdown('</div>', unsafe_allow_html=True)
+
+            # =========================================================
+            # EMERGENCY CONTACTS
+            # =========================================================
+
+            st.markdown('<div class="card">', unsafe_allow_html=True)
 
             st.subheader(f"🚨 {t['emergency']}")
 
-            st.write("📞 National Emergency: 112")
-            st.write("🚑 Ambulance: 108")
-            st.write("🔥 Fire Service: 101")
+            st.write(emergency_1)
+            st.write(emergency_2)
+            st.write(emergency_3)
 
-            st.write("---")
+            st.markdown('</div>', unsafe_allow_html=True)
 
-            # ---------------------------------------------------
+            # =========================================================
             # VOICE ALERT
-            # ---------------------------------------------------
+            # =========================================================
+
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+
+            st.subheader(f"🔊 {t['voice']}")
 
             lang_code = {
                 "English": "en",
@@ -373,18 +599,22 @@ if check:
 
             audio_file = open("alert.mp3", "rb")
 
-            st.subheader(f"🔊 {t['voice']}")
-
             st.audio(audio_file.read(), format="audio/mp3")
+
+            st.markdown('</div>', unsafe_allow_html=True)
 
     else:
 
-        st.warning(f"⚠️ {t['warning_city']}")
+        st.warning(f"⚠️ {t['enter_city']}")
 
-# ---------------------------------------------------
+# =========================================================
 # FOOTER
-# ---------------------------------------------------
+# =========================================================
 
-st.write("---")
+st.markdown(f"""
+<hr>
 
-st.caption(t["footer"])
+<div class="footer">
+© 2026 TempEase | {t["footer"]} 🇮🇳
+</div>
+""", unsafe_allow_html=True)
